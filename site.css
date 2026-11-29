@@ -88,3 +88,18 @@ main > section:first-of-type, main > article:first-of-type {
 .legal-links a, .legal-doc a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
 /* styles.css lets every link shrink (min-width: 0); header links and buttons keep their full width and scroll instead. */
 .top .nav a, .top .btn, .top .brand { flex-shrink: 0; min-width: auto; }
+
+.legal-quiet { margin: 6px 0 0; font-size: .82rem; color: var(--muted); }
+.legal-quiet a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+.legal-quiet { margin: 4px 0 0; font-size: .72rem; line-height: 1.4; color: #98a2a9; }
+.legal-quiet a { color: #98a2a9; text-decoration: underline; text-decoration-color: #c9d0d4; text-underline-offset: 2px; }
+/* header: menu on the same line as the brand from 900px up */
+@media (min-width: 900px) {
+  .top-row { flex-wrap: nowrap !important; }
+  .top .nav, .nav { order: 0 !important; width: auto !important; margin-left: 0 !important; overflow: visible !important; flex: 0 1 auto; justify-content: center; }
+  .top .nav a, .nav a { padding: 10px clamp(4px, calc(1.1vw - 6px), 12px) !important; font-size: clamp(.92rem, calc(.55rem + .6vw), 1.125rem) !important; }
+  .top .brand, .brand { margin-right: auto; }
+  .top .btn-signin { margin-left: clamp(8px, 2vw, 32px); }
+}
+/* use the width: intro paragraphs and section titles are not boxed narrower than their column (Nov 2026) */
+@media (min-width: 960px) { main .lead, main p.lead, main .section-title { max-width: none !important; } }
