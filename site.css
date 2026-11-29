@@ -52,7 +52,7 @@ main > section:first-of-type, main > article:first-of-type {
 .button:focus-visible { outline: 3px solid #2f80ed; outline-offset: 3px; }
 
 /* Header: the home page's markup and rules. */
-.wrap.top-row { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+.wrap.top-row { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 720px) { .wrap.top-row { padding: 0 32px; } }
 .top { border-bottom: 1px solid var(--line); background: var(--paper); z-index: 30; }
 @media (min-width: 900px) { .top { position: sticky; top: 0; } }
@@ -80,7 +80,7 @@ main > section:first-of-type, main > article:first-of-type {
 
 /* Footer: the home page's. */
 .foot { border-top: 1px solid var(--line); padding: 24px 0; font-size: 1rem; color: var(--muted); }
-.foot .wrap { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+.foot .wrap { max-width: 1320px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 720px) { .foot .wrap { padding: 0 32px; } }
 .foot-row { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
 .foot nav { display: flex; gap: 8px; }
