@@ -235,3 +235,10 @@ tb.forEach(function(b,k){b.addEventListener('click',function(){pause();show(k)})
 if(pb)pb.addEventListener('click',function(){t?pause():play()});
 play();}
 document.querySelectorAll('[data-goto-age]').forEach(function(a){a.addEventListener('click',function(){var b=document.querySelector('[data-lifecycle-tab="'+a.dataset.gotoAge+'"]');if(b)b.click();})});})();
+
+// Watch their stories: rolling strip, pause, and a video dialog (Nov 2026)
+(function(){var s=document.querySelector('.stories');if(!s)return;var d=s.querySelector('.st-modal'),v=d.querySelector('video'),mt=d.querySelector('.st-mt'),p=s.querySelector('.st-pause');
+p.addEventListener('click',function(){var on=s.classList.toggle('is-paused');p.querySelector('b').textContent=on?'Play':'Pause';p.setAttribute('aria-label',on?'Play the rolling videos':'Pause the rolling videos');});
+s.querySelectorAll('.st-card').forEach(function(c){c.addEventListener('click',function(){mt.textContent=c.dataset.title;v.src=c.dataset.video;if(d.showModal)d.showModal();else d.setAttribute('open','');v.play().catch(function(){});});});
+function close(){v.pause();v.removeAttribute('src');v.load();if(d.open)d.close();}
+d.querySelector('.st-x').addEventListener('click',close);d.addEventListener('click',function(e){if(e.target===d)close();});d.addEventListener('close',function(){v.pause();});})();
