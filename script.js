@@ -199,7 +199,7 @@ document.querySelectorAll('[data-lifecycle-map]').forEach((map) => {
 // then shrinks (never below 62% of its size) until it fits one line. (Nov 2026)
 (function () {
   var SEL = 'main h1, main h2, main h3, main h4, main .eyebrow, main .section-title';
-  var SKIP = '.h2-hero, .h2-stage, .ph, .cc-stage, .wb-scene, table, .legal-doc';
+  var SKIP = '.h2-hero, .h2-stage, .ph, .cc-stage, .wb-scene, table, .legal-doc, .team-advisors';
   function oneLine(e) {
     var cs = getComputedStyle(e), fs = parseFloat(cs.fontSize);
     var lh = parseFloat(cs.lineHeight); if (!lh) lh = fs * 1.25;
