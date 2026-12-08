@@ -11,7 +11,7 @@ const lifecyclePersonas = {
     miss: [
       'Portals split labs and messages by provider, missing the daily family health context',
       'Bluetooth devices report raw readings without explaining combined risk shifts',
-      'Medication apps remind the individual but fail to coordinate support with a spouse or parent'
+      'Medication apps typically remind the individual but don’t coordinate support with a spouse or parent'
     ],
     adds: [
       'Combines personal profile and trends from vitals and labs to analyze risk for the whole house',
@@ -66,14 +66,14 @@ const lifecyclePersonas = {
     color: '#f59e0b',
     light: '#fffbeb',
     miss: [
-      'Emergency apps react late',
+      'Emergency apps typically respond only after an emergency happens',
       'Location apps lack health and routine context',
-      'Medication apps do not show family what changed'
+      'Medication apps typically don’t show family what changed'
     ],
     adds: [
       'Medication confidence, recovery support and safety confidence',
       'Trusted alerts with health context',
-      'Family peace of mind while the Star keeps control'
+      'Peace of mind for families, independence for Stars'
     ],
     photo: 'assets/home/ages/star-70s.webp',
     photoAlt: 'A man in his mid seventies, in reading glasses, looks at his phone in his armchair.',
@@ -239,6 +239,13 @@ document.querySelectorAll('[data-goto-age]').forEach(function(a){a.addEventListe
 // Watch their stories: rolling strip, pause, and a video dialog (Nov 2026)
 (function(){var s=document.querySelector('.stories');if(!s)return;var d=s.querySelector('.st-modal'),v=d.querySelector('video'),mt=d.querySelector('.st-mt'),p=s.querySelector('.st-pause');
 p.addEventListener('click',function(){var on=s.classList.toggle('is-paused');p.querySelector('b').textContent=on?'Play':'Pause';p.setAttribute('aria-label',on?'Play the rolling videos':'Pause the rolling videos');});
+var tk=s.querySelector('.st-track'),sp=s.querySelector('.st-strip'),cs=s.querySelectorAll('.st-card'),tw=0;
+function skip(dir){if(cs.length<2)return;var step=cs[1].offsetLeft-cs[0].offsetLeft,a=tk.getAnimations?tk.getAnimations()[0]:null;
+if(!a||getComputedStyle(tk).animationName==='none'){sp.scrollBy({left:dir*step,behavior:'smooth'});return;}
+var dur=a.effect.getComputedTiming().duration,per=dur*step/(tk.scrollWidth/2+10),n=Math.round(dur/per),from=a.currentTime%dur,k=((Math.round(from/per)+dir)%n+n)%n,to=k*per;
+if(dir>0&&to<from)to+=dur;if(dir<0&&to>from)to-=dur;cancelAnimationFrame(tw);var t0=performance.now();
+(function f(t){var q=Math.min(1,(t-t0)/350),e=1-Math.pow(1-q,3);a.currentTime=(((from+(to-from)*e)%dur)+dur)%dur;if(q<1)tw=requestAnimationFrame(f);})(t0);}
+s.querySelector('.st-prev').addEventListener('click',function(){skip(-1);});s.querySelector('.st-next').addEventListener('click',function(){skip(1);});
 s.querySelectorAll('.st-card').forEach(function(c){c.addEventListener('click',function(){mt.textContent=c.dataset.title;v.src=c.dataset.video;if(d.showModal)d.showModal();else d.setAttribute('open','');v.play().catch(function(){});});});
 function close(){v.pause();v.removeAttribute('src');v.load();if(d.open)d.close();}
 d.querySelector('.st-x').addEventListener('click',close);d.addEventListener('click',function(e){if(e.target===d)close();});d.addEventListener('close',function(){v.pause();});})();
