@@ -765,3 +765,11 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); letter-spacing: -.01em; }
 .h2-hero h1.h1-bold { font-size: clamp(1.7rem, .95rem + 1.6vw, 2.2rem); line-height: 1.14; letter-spacing: -.015em; text-wrap: balance; margin-bottom: 10px; }
 .h2-subhead { font-size: clamp(1rem, .9rem + .4vw, 1.15rem); }
 @media (max-width: 599px) { .section-title, main h2 { font-size: min(1.6rem, 6.4vw); } }
+/* Chart captions: one line each, key words highlighted as the chart finishes (Dec 2026) */
+.vs3-stage { container-type: inline-size; }
+.vs3 .vs3-cap { grid-column: 1 / -1; margin: 2px 0 0; white-space: nowrap; font-size: min(.9rem, 3.9cqi); }
+.vs3 .vs3-cap b { display: inline; }
+.vs3-kv { background-repeat: no-repeat; background-size: 0% 100%; background-image: linear-gradient(transparent 58%, rgba(47,191,143,.34) 58%, rgba(47,191,143,.34) 92%, transparent 92%); }
+.vs3-off .vs3-kv { background-image: linear-gradient(transparent 58%, rgba(217,83,79,.22) 58%, rgba(217,83,79,.22) 92%, transparent 92%); }
+.vs3-scene.play .vs3-kv { animation: kv-sweep .9s cubic-bezier(.65,0,.25,1) 1.7s forwards; }
+@media (prefers-reduced-motion: reduce) { .vs3-kv { background-size: 100% 100%; } .vs3-scene.play .vs3-kv { animation: none; } }
