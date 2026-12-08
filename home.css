@@ -685,7 +685,7 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); letter-spacing: -.01em; }
 .h2-hook-below .h2-q { white-space: normal; font-size: 1.05rem; }
 
 /* Stories: previous / next alongside pause (Dec 2026) */
-.st-ctrl { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.st-ctrl { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
 .st-ctrl .st-pause { margin-top: 0; }
 .st-skip { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid #cfd8dc; border-radius: 50%; background: #fff; color: #0b1328; font: inherit; font-size: 26px; font-weight: 700; line-height: 1; cursor: pointer; }
 .st-skip span { margin-top: -3px; }
