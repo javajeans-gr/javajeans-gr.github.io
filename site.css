@@ -103,3 +103,10 @@ main > section:first-of-type, main > article:first-of-type {
 }
 /* use the width: intro paragraphs and section titles are not boxed narrower than their column (Nov 2026) */
 @media (min-width: 960px) { main .lead, main p.lead, main .section-title { max-width: none !important; } }
+
+/* Page headlines: one calm size, two lines on desktop, key phrase highlighted (Dec 2026) */
+.kv { background-image: linear-gradient(transparent 60%, rgba(47,191,143,.34) 60%, rgba(47,191,143,.34) 90%, transparent 90%); background-repeat: no-repeat; background-position: 0 0; background-size: 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: kv-sweep 1.1s cubic-bezier(.65,0,.25,1) .45s forwards; }
+@keyframes kv-sweep { to { background-size: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) { .kv { animation: none; background-size: 100% 100%; } }
+main h1 { font-size: clamp(1.7rem, 1.05rem + 1.8vw, 2.4rem) !important; line-height: 1.14 !important; letter-spacing: -.015em; text-wrap: balance; }
+@media (max-width: 599px) { main h2 { font-size: min(1.6rem, 6.4vw); } }
